@@ -50,6 +50,15 @@ export function SearchProvider({
     }
   }, [query, topK, filterFilename]);
 
+  const reset = useCallback(() => {
+    setQuery("");
+    setTopK(defaultTopK);
+    setFilterFilename("");
+    setError(null);
+    setHasSearched(false);
+    setResults([]);
+  }, [defaultTopK]);
+
   const value = useMemo<UseSearchResult>(
     () => ({
       query,
@@ -63,8 +72,9 @@ export function SearchProvider({
       hasSearched,
       results,
       runSearch,
+      reset,
     }),
-    [query, topK, filterFilename, isLoading, error, hasSearched, results, runSearch]
+    [query, topK, filterFilename, isLoading, error, hasSearched, results, runSearch, reset]
   );
 
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;

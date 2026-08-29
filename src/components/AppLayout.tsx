@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { FileText, HardDrive, MessageSquare, Search } from "lucide-react";
+import { ResetButton } from "./ResetButton";
 
 const NAV_ITEMS = [
   { to: "/upload", label: "Upload", icon: HardDrive },
@@ -12,18 +13,13 @@ export function AppLayout() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-border bg-surface">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3">
-          <NavLink to="/upload" className="flex items-center gap-2">
+          <NavLink to="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
               <FileText className="h-5 w-5" />
             </span>
             <span className="text-lg font-semibold text-text">RAG Assistant</span>
           </NavLink>
-          <div className="flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
-            <span className="text-xs font-medium text-text-muted">
-              Backend status unavailable (mock mode)
-            </span>
-          </div>
+          <ResetButton />
         </div>
       </header>
 

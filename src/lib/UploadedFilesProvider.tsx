@@ -13,7 +13,14 @@ export function UploadedFilesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo(() => ({ filenames, addFilenames }), [filenames, addFilenames]);
+  const clear = useCallback(() => {
+    setFilenames([]);
+  }, []);
+
+  const value = useMemo(
+    () => ({ filenames, addFilenames, clear }),
+    [filenames, addFilenames, clear]
+  );
 
   return (
     <UploadedFilesContext.Provider value={value}>

@@ -89,6 +89,9 @@ export function UploadProvider({ children }: { children: ReactNode }) {
 
   const reset = useCallback(() => {
     setItems([]);
+    setIsUploading(false);
+    setActiveFilename(null);
+    setIsIngesting(false);
     setIngestResult(null);
     setIngestError(null);
   }, []);

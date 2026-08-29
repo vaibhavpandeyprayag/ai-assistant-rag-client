@@ -17,6 +17,8 @@ export interface UseSearchResult {
   results: SearchResultItem[];
   /** Run the search; no-ops when the query is blank. */
   runSearch: () => Promise<void>;
+  /** Clear the query, filter, results, and error (global reset). */
+  reset: () => void;
 }
 
 export const SearchContext = createContext<UseSearchResult | null>(null);

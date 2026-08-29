@@ -10,6 +10,8 @@ export interface UploadedFilesValue {
   filenames: string[];
   /** Register additional filenames (deduplicated). */
   addFilenames: (filenames: string[]) => void;
+  /** Remove every recorded filename (global reset). */
+  clear: () => void;
 }
 
 export const UploadedFilesContext = createContext<UploadedFilesValue | null>(null);
