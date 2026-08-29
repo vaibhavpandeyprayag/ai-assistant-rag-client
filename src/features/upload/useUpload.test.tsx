@@ -1,6 +1,9 @@
 import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { useUpload } from "./useUpload";
+import { UploadedFilesProvider } from "@/lib/UploadedFilesProvider";
+import { UploadProvider } from "./UploadProvider";
 
 // Never hit the real backend in tests — stub the API gate deterministically.
 vi.mock("@/lib/apiGate", () => ({
@@ -49,9 +52,19 @@ async function flushTasks() {
   });
 }
 
+function renderUploadHook() {
+  return renderHook(() => useUpload(), {
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <UploadedFilesProvider>
+        <UploadProvider>{children}</UploadProvider>
+      </UploadedFilesProvider>
+    ),
+  });
+}
+
 describe("useUpload", () => {
   it("queues valid files and rejects invalid ones without uploading", async () => {
-    const { result } = renderHook(() => useUpload());
+    const { result } = renderUploadHook();
 
     act(() => {
       result.current.addFiles([makeFile("ok.txt"), makeFile("bad.exe")]);
@@ -64,7 +77,7 @@ describe("useUpload", () => {
   });
 
   it("uploads valid files sequentially and marks them stored", async () => {
-    const { result } = renderHook(() => useUpload());
+    const { result } = renderUploadHook();
     const file = makeFile("notes.txt", 1024);
 
     act(() => {
@@ -89,7 +102,7 @@ describe("useUpload", () => {
   });
 
   it("runs ingestion over uploaded filenames and records results", async () => {
-    const { result } = renderHook(() => useUpload());
+    const { result } = renderUploadHook();
     const file = makeFile("guide.md");
 
     act(() => {
@@ -121,7 +134,7 @@ describe("useUpload", () => {
   });
 
   it("does not ingest when nothing has been uploaded", async () => {
-    const { result } = renderHook(() => useUpload());
+    const { result } = renderUploadHook();
 
     let ingestDone: Promise<void>;
     act(() => {
