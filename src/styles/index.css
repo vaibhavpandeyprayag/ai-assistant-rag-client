@@ -7,3 +7,63 @@
     @apply bg-background text-text antialiased;
   }
 }
+
+@layer components {
+  /* Markdown-rendered chat answers (react-markdown output). */
+  .markdown > * + * {
+    @apply mt-3;
+  }
+  .markdown p,
+  .markdown ul,
+  .markdown ol,
+  .markdown blockquote {
+    @apply text-sm leading-relaxed;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3,
+  .markdown h4 {
+    @apply font-medium text-text;
+  }
+  .markdown h1 {
+    @apply text-lg;
+  }
+  .markdown h2 {
+    @apply text-base;
+  }
+  .markdown h3,
+  .markdown h4 {
+    @apply text-sm;
+  }
+  .markdown ul {
+    @apply list-disc pl-5;
+  }
+  .markdown ol {
+    @apply list-decimal pl-5;
+  }
+  .markdown code {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-xs font-mono text-text;
+  }
+  .markdown pre {
+    @apply overflow-x-auto rounded-lg border border-border bg-slate-50 p-3;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0;
+  }
+  .markdown blockquote {
+    @apply border-l-2 border-border pl-3 text-text-muted;
+  }
+  .markdown a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .markdown table {
+    @apply w-full border-collapse text-sm;
+  }
+  .markdown th,
+  .markdown td {
+    @apply border border-border px-2 py-1 text-left;
+  }
+  .markdown th {
+    @apply bg-slate-50 font-medium;
+  }
+}

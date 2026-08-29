@@ -6,6 +6,7 @@ import App from "./App";
 import { UploadedFilesProvider } from "@/lib/UploadedFilesProvider";
 import { UploadProvider } from "@/features/upload/UploadProvider";
 import { SearchProvider } from "@/features/search/SearchProvider";
+import { ChatProvider } from "@/features/chat/ChatProvider";
 import "./styles/index.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -14,16 +15,18 @@ createRoot(document.getElementById("root")!).render(
       <UploadedFilesProvider>
         <UploadProvider>
           <SearchProvider>
-            <App />
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                style: {
-                  borderRadius: "0.5rem",
-                  fontSize: "0.875rem",
-                },
-              }}
-            />
+            <ChatProvider>
+              <App />
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  style: {
+                    borderRadius: "0.5rem",
+                    fontSize: "0.875rem",
+                  },
+                }}
+              />
+            </ChatProvider>
           </SearchProvider>
         </UploadProvider>
       </UploadedFilesProvider>
